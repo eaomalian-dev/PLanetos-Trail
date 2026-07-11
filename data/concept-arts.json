@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-07-11",
-  "officialNextAction": "Produzir Asshai V3 como evolução controlada de Asshai V1; preservar pedra negra, vazio monumental, grandes portos e luz escassa.",
+  "officialNextAction": "Não produzir novas pinturas. Converter o blueprint regional em matriz cartográfica com recortes, coordenadas, sobreposições e costuras; só depois iniciar dossiês e pinturas regionais.",
   "productionSequence": [
     { "subject": "Yi Ti", "state": "frozen", "label": "congelada" },
     { "subject": "Asshai", "state": "review", "label": "em avaliação" },

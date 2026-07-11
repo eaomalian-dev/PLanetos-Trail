@@ -2,6 +2,23 @@
 
 Este documento define o fluxo operacional da galeria de concept arts do Planetos Trail. A fonte única de dados é `data/concept-arts.json`; `public/concepts/index.html` é um arquivo gerado e não deve ser editado manualmente.
 
+## Mudança de direção: pinturas regionais
+
+A produção principal deixa de ser organizada como uma sequência de cidades isoladas. A unidade de trabalho passa a ser uma região percorrível e conectada às suas vizinhas. Estudos urbanos continuam válidos como referências subordinadas, mas não definem sozinhos um tile final.
+
+Antes de gerar uma pintura regional:
+
+1. definir recorte, orientação, escala e sobreposição com os tiles vizinhos;
+2. registrar entradas e saídas de rios, costas, montanhas, estradas e biomas;
+3. bloquear relevo, hidrografia e percurso principal;
+4. localizar assentamentos e infraestrutura como consequência desse sistema;
+5. validar a jornada sugerida pela composição;
+6. somente então desenvolver arquitetura, atmosfera e detalhes.
+
+Cada item regional do manifesto deve registrar, nas notas ou em dossiê associado, seus vizinhos e conexões de borda. Uma pintura não pode ser congelada se rios, montanhas, costas, estradas ou escala contradisserem os trechos adjacentes.
+
+O teste de aprovação principal é: **“Como é atravessar este lugar?”** Se a imagem responde apenas “como é esta cidade?”, ela ainda é um estudo urbano, não uma região final.
+
 ## Estrutura
 
 - `data/concept-arts.json`: manifesto central, sequência de produção e próxima ação oficial.

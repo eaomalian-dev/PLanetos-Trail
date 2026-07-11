@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blueprint Regional — Planetos Trail</title>
+  <meta name="description" content="Matriz cartográfica das 18 macrorregiões da Carta Oriental do Planetos Trail.">
+  <style>
+    :root{color-scheme:dark;--ink:#eee4cb;--muted:#b8ad95;--gold:#d5b36a;--panel:rgba(13,18,19,.94)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0b1011;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+    body{overflow:hidden}.shell{height:100vh;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+    .map-wrap{position:relative;overflow:hidden;background:#10191b;touch-action:none;cursor:grab}.map-wrap.dragging{cursor:grabbing}
+    .stage{position:absolute;left:50%;top:50%;width:min(72vw,1023px);aspect-ratio:1023/1537;transform-origin:0 0;will-change:transform}
+    .stage img,.overlay{position:absolute;inset:0;width:100%;height:100%;display:block}.stage img{object-fit:contain}
+    .region{fill:var(--fill);fill-opacity:.18;stroke:var(--stroke);stroke-width:3;vector-effect:non-scaling-stroke;cursor:pointer;transition:.18s}
+    .region:hover,.region.active{fill-opacity:.42;stroke-width:5;filter:drop-shadow(0 0 5px var(--stroke))}
+    .region.dim{fill-opacity:.03;stroke-opacity:.2}.label{fill:#fff8e7;paint-order:stroke;stroke:#101414;stroke-width:5px;stroke-linejoin:round;font-size:18px;font-weight:800;letter-spacing:.03em;pointer-events:none;text-anchor:middle}
+    .label small{font-size:12px}.panel{position:relative;z-index:3;padding:24px 22px 28px;overflow:auto;background:var(--panel);border-left:1px solid rgba(213,179,106,.28)}
+    .eyebrow{margin:0 0 8px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.panel h1{font-family:Georgia,serif;font-size:27px;line-height:1.05;margin:0 0 10px}.intro{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
+    .toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}.toolbar button{border:1px solid #665b43;background:#182021;color:var(--ink);border-radius:6px;padding:8px 5px;cursor:pointer}.toolbar button:hover{border-color:var(--gold)}
+    .selected{padding:16px;border:1px solid rgba(213,179,106,.35);background:rgba(255,255,255,.035);border-radius:9px}.selected h2{font:700 21px/1.15 Georgia,serif;margin:0 0 12px}.selected h3{margin:14px 0 4px;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.selected p{margin:0;color:#d7cfbd;font-size:13px;line-height:1.48}
+    .list{display:grid;gap:5px;margin-top:16px}.list button{display:flex;gap:8px;align-items:center;text-align:left;border:0;border-radius:5px;padding:7px 8px;background:transparent;color:#c9c0ad;cursor:pointer;font-size:12px}.list button:hover,.list button.active{background:rgba(213,179,106,.12);color:#fff}.swatch{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.13)}
+    .note{font-size:11px;color:#918873;margin-top:16px;line-height:1.45}.mobile-toggle{display:none}
+    @media(max-width:800px){body{overflow:auto}.shell{height:auto;min-height:100vh;display:block}.map-wrap{height:68vh}.stage{width:min(92vw,700px)}.panel{border-left:0;border-top:1px solid rgba(213,179,106,.28);max-height:none}.mobile-toggle{display:block;position:fixed;right:12px;top:12px;z-index:10;background:#131b1c;color:#fff;border:1px solid var(--gold);border-radius:99px;padding:9px 12px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="map-wrap" id="map" aria-label="Matriz cartográfica interativa">
+      <div class="stage" id="stage">
+        <img src="/atlas/the-east-maquette-v1.png" alt="Maquete cartográfica do extremo leste">
+        <svg class="overlay" viewBox="0 0 1023 1537" role="img" aria-label="Dezoito recortes regionais">
+          <g id="regions"></g><g id="labels"></g>
+        </svg>
+      </div>
+    </section>
+    <aside class="panel" id="panel">
+      <p class="eyebrow">Matriz cartográfica v0.1</p>
+      <h1>Carta Oriental</h1>
+      <p class="intro">18 macrorregiões conectadas. Selecione um recorte para examinar sua função na jornada e suas costuras.</p>
+      <div class="toolbar">
+        <button id="zin" title="Aproximar">＋</button><button id="zout" title="Afastar">−</button><button id="reset" title="Recentralizar">◎</button><button id="toggle" title="Alternar regiões">◫</button>
+      </div>
+      <section class="selected" id="detail" aria-live="polite"></section>
+      <nav class="list" id="list" aria-label="Lista de regiões"></nav>
+      <p class="note">Recortes de produção aproximados sobre a maquete pública. A próxima revisão deve ajustar vértices e pontos de costura pixel a pixel contra a referência cartográfica interna.</p>
+    </aside>
+  </main>
+  <script>
+  const regions=[
+    {id:'R01',name:'Costa de Ib',color:'#67b7d1',points:'0,20 118,15 116,268 0,300',label:[58,145],limits:'Ib, ilhas menores e Shivering Sea ocidental.',biomes:'Costa rochosa, montanhas, florestas antigas e rios rápidos.',marks:'Port of Ibben, Ib Nor, Bay of Whales e Far Ib.',links:'R06 e R07 por rotas marítimas.',journey:'Deixar os portos frios conhecidos e navegar rumo ao Further East.'},
+    {id:'R02',name:'Deserto Vermelho',color:'#e58b4a',points:'0,710 185,705 280,1025 0,1060',label:[105,875],limits:'Red Waste entre Qarth, Jade Gates e Dry Bones.',biomes:'Deserto, salinas, leitos secos e oásis raros.',marks:'Qarth, Sand Road, ruínas e acampamentos.',links:'R03 e R08.',journey:'Sobreviver ao vazio árido até os portais orientais.'},
+    {id:'R03',name:'Bone Mountains',color:'#d8c46e',points:'92,290 278,315 405,755 280,1030 176,710',label:[241,600],limits:'Grande cordilheira dos Dry Bones ao Shivering Sea.',biomes:'Picos, vales elevados, cânions, cavernas e degelo.',marks:'Steel, Stone e Sand Roads; cidades-fortaleza dos passos.',links:'R02, R04, R05, R08 e R09.',journey:'Cruzar uma barreira continental por apenas três grandes rotas.'},
+    {id:'R04',name:'Jogos Nhai',color:'#a9d06f',points:'280,310 650,330 700,610 410,650',label:[495,470],limits:'Planícies a leste dos Bones e ao norte de Yi Ti.',biomes:'Estepe ventosa, colinas e cursos sazonais.',marks:'Rotas zorse, acampamentos móveis e campos antigos.',links:'R03, R05, R09, R10 e R11.',journey:'Horizonte, vento e movimento quase sem cidades permanentes.'},
+    {id:'R05',name:'Great Sand Sea',color:'#e2b75f',points:'300,520 435,530 470,720 355,750',label:[386,625],limits:'Bacia árida entre Bones, Jogos Nhai e Yi Ti.',biomes:'Dunas, cascalho, escarpas e oásis.',marks:'Trader Town e rotas de borda.',links:'R03, R04 e R09.',journey:'Contornar a areia por uma cadeia frágil de poços e cidades.'},
+    {id:'R06',name:'Mossovy',color:'#4ca77a',points:'800,320 1023,310 1023,650 800,590',label:[912,460],limits:'Florestas ao sul do Shivering Sea e norte do Grey Waste.',biomes:'Floresta fria, tundra, rios escuros e pântanos.',marks:'Portos naturais e comunidades remotas.',links:'R07, R11 e R12.',journey:'Atravessar uma mata imensa entre o mar frio e o deserto mineral.'},
+    {id:'R07',name:'Thousand Islands',color:'#66c5b7',points:'455,230 850,210 825,430 520,410',label:[664,320],limits:'Arquipélago no Shivering Sea.',biomes:'Ilhas rochosas, turfeiras, canais, névoa e mar revolto.',marks:'Isle of Toads, Toad Stone e ancoradouros.',links:'R06 e R01 por mar.',journey:'Navegar entre canais traiçoeiros e centenas de ilhas.'},
+    {id:'R08',name:'Jade Gates',color:'#ef9f5b',points:'175,890 365,850 460,1110 265,1135',label:[313,1000],limits:'Costa entre Dry Bones e o coração de Yi Ti.',biomes:'Sopés secos, vales irrigados e costa quente.',marks:'Bayasabhad, Asabhad, Sand Road e portos.',links:'R02, R03, R09 e R15.',journey:'Ver a aridez ceder à agricultura irrigada.'},
+    {id:'R09',name:'Marcas de Tiqui',color:'#bdd05b',points:'355,620 565,600 600,865 365,885',label:[478,745],limits:'Colinas entre os Bones e a planície imperial.',biomes:'Vales cultivados, bosques e transição semiárida.',marks:'Tiqui, estradas de pedra e fortalezas.',links:'R03, R04, R05, R08 e R10.',journey:'Entrar em Yi Ti por estradas fortificadas que convergem na planície.'},
+    {id:'R10',name:'Planície Imperial',color:'#5dca78',points:'445,650 735,600 790,1050 405,1085',label:[600,875],limits:'Coração de Yi Ti entre Tiqui, Jade Sea e Mountains of the Morn.',biomes:'Planícies aluviais, arrozais, canais, jardins e selvas.',marks:'Yin, Jinqi, cidades satélites, pontes e estradas imperiais.',links:'R04, R09, R11, R13 e R15.',journey:'Viajar por uma rede contínua de água, produção e assentamentos.'},
+    {id:'R11',name:'Five Forts',color:'#db6b64',points:'645,500 800,495 850,690 690,710',label:[748,590],limits:'Fronteira entre Bleeding Sea e Mountains of the Morn.',biomes:'Planície fria, costa mineral, salinas e estepe seca.',marks:'Five Forts e estrada militar.',links:'R04, R06, R10, R12 e R13.',journey:'Percorrer a última linha imperial diante do vazio.'},
+    {id:'R12',name:'Grey Waste',color:'#b99a85',points:'800,520 1023,500 1023,840 825,800 700,650',label:[899,675],limits:'Vastidão entre Five Forts, Mossovy e Mountains of the Morn.',biomes:'Deserto frio, cascalho, erosão e sal.',marks:'K’Dath, Land of the Shrykes e ruínas.',links:'R06, R11, R13 e R14.',journey:'Sair da ordem imperial e atravessar um mundo mineral rarefeito.'},
+    {id:'R13',name:'Mountains of the Morn',color:'#9b78b7',points:'770,690 1023,790 1023,1190 805,1080 720,930',label:[900,930],limits:'Grande arco montanhoso a leste de Yi Ti.',biomes:'Cordilheiras, vales fechados, lagos e nascentes.',marks:'Nascentes do Ash, passos e bacia do Hidden Sea.',links:'R10, R11, R12, R14 e R16.',journey:'Contornar ou penetrar a barreira que guarda o extremo oriental.'},
+    {id:'R14',name:'Carcosa / Hidden Sea',color:'#c5a4db',points:'885,780 1023,810 1023,1020 900,1000 845,910',label:[940,900],limits:'Bacia interior no setor sudeste das Mountains of the Morn.',biomes:'Mar interior, terraços, vales e margens minerais.',marks:'Carcosa, City of the Winged Men e observatórios.',links:'R12, R13 e R16 por passos não fixados.',journey:'Alcançar uma costa interior isolada e melancólica.'},
+    {id:'R15',name:'Jade Sea / Leng',color:'#42bccc',points:'245,1035 765,1010 790,1300 220,1325',label:[520,1180],limits:'Litoral sul de Yi Ti, Jade Sea e Leng.',biomes:'Deltas, mangues, selvas insulares, praias e estuários.',marks:'Yin, Jinqi, Leng Ma, Leng Yi e rotas comerciais.',links:'R02, R08, R10, R16, R17 e R18.',journey:'Seguir o grande corredor marítimo que conecta as civilizações do Jade Sea.'},
+    {id:'R16',name:'Vale de Asshai',color:'#7b68a7',points:'790,940 1023,970 1023,1390 745,1350',label:[902,1180],limits:'Bacia do Ash, das nascentes à foz nos Saffron Straits.',biomes:'Vales sombreados, montanhas negras, rio poluído e costa austera.',marks:'Stygai, pedreiras, fortalezas vazias, Asshai e porto monumental.',links:'R13, R14, R15 e R18.',journey:'Seguir o Ash até o maior porto e o maior vazio urbano.'},
+    {id:'R17',name:'Yeen / Zamoyos',color:'#49a963',points:'0,1210 420,1210 480,1537 0,1537',label:[220,1390],limits:'Norte de Sothoryos e bacia navegável do Zamoyos.',biomes:'Selvas variadas, grandes rios, pântanos e mangues.',marks:'Yeen, Zamettar, ruínas e cais abandonados.',links:'R15 e R18 por mar.',journey:'Penetrar Sothoryos pelo rio, do delta às ruínas negras.'},
+    {id:'R18',name:'Ulthos / Saffron Straits',color:'#5f8c80',points:'460,1290 1023,1260 1023,1537 470,1537',label:[755,1435],limits:'Estreitos a leste de Asshai e costa sugerida de Ulthos.',biomes:'Mar enevoado, costa úmida, floresta sugerida e estuários.',marks:'Rotas de Asshai e promontórios confirmados pela matriz.',links:'R15, R16 e R17.',journey:'Encerrar a carta pela perda gradual de informação.'}
+  ];
+  const NS='http://www.w3.org/2000/svg',rg=document.querySelector('#regions'),lg=document.querySelector('#labels'),list=document.querySelector('#list'),detail=document.querySelector('#detail');
+  regions.forEach(r=>{const p=document.createElementNS(NS,'polygon');p.setAttribute('points',r.points);p.setAttribute('class','region');p.dataset.id=r.id;p.style.setProperty('--fill',r.color);p.style.setProperty('--stroke',r.color);p.addEventListener('click',()=>select(r.id));rg.appendChild(p);const t=document.createElementNS(NS,'text');t.setAttribute('x',r.label[0]);t.setAttribute('y',r.label[1]);t.setAttribute('class','label');t.textContent=r.id;lg.appendChild(t);const b=document.createElement('button');b.dataset.id=r.id;b.style.setProperty('--c',r.color);b.innerHTML=`<span class="swatch"></span><strong>${r.id}</strong> ${r.name}`;b.onclick=()=>select(r.id);list.appendChild(b)});
+  function select(id){const r=regions.find(x=>x.id===id);document.querySelectorAll('.region').forEach(x=>{x.classList.toggle('active',x.dataset.id===id);x.classList.toggle('dim',x.dataset.id!==id)});document.querySelectorAll('.list button').forEach(x=>x.classList.toggle('active',x.dataset.id===id));detail.innerHTML=`<h2>${r.id} — ${r.name}</h2><h3>Jornada</h3><p>${r.journey}</p><h3>Limites</h3><p>${r.limits}</p><h3>Biomas</h3><p>${r.biomes}</p><h3>Marcos</h3><p>${r.marks}</p><h3>Conexões</h3><p>${r.links}</p>`}
+  let scale=.78,x=0,y=0,drag=false,sx=0,sy=0,ox=0,oy=0,visible=true;const map=document.querySelector('#map'),stage=document.querySelector('#stage');
+  function center(){const w=stage.offsetWidth,h=stage.offsetHeight;x=map.clientWidth/2-w*scale/2;y=map.clientHeight/2-h*scale/2;paint()}
+  function paint(){stage.style.transform=`translate(${x}px,${y}px) scale(${scale})`}
+  function zoom(f,cx=map.clientWidth/2,cy=map.clientHeight/2){const n=Math.max(.35,Math.min(3.5,scale*f)),ratio=n/scale;x=cx-(cx-x)*ratio;y=cy-(cy-y)*ratio;scale=n;paint()}
+  map.addEventListener('wheel',e=>{e.preventDefault();const b=map.getBoundingClientRect();zoom(e.deltaY<0?1.12:.89,e.clientX-b.left,e.clientY-b.top)},{passive:false});map.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;ox=x;oy=y;map.setPointerCapture(e.pointerId);map.classList.add('dragging')});map.addEventListener('pointermove',e=>{if(drag){x=ox+e.clientX-sx;y=oy+e.clientY-sy;paint()}});map.addEventListener('pointerup',()=>{drag=false;map.classList.remove('dragging')});
+  document.querySelector('#zin').onclick=()=>zoom(1.2);document.querySelector('#zout').onclick=()=>zoom(.82);document.querySelector('#reset').onclick=()=>{scale=.78;center()};document.querySelector('#toggle').onclick=()=>{visible=!visible;document.querySelector('.overlay').style.display=visible?'block':'none'};window.addEventListener('resize',center);select('R10');requestAnimationFrame(center);
+  </script>
+</body>
+</html>

@@ -10,6 +10,31 @@ O objetivo é produzir a mais bela representação cartográfica ilustrada de Pl
 
 O resultado deve causar a sensação de observar uma mesa de museu com dezenas de metros de comprimento, na qual todo o mundo foi esculpido e cada cidade construída à mão.
 
+## A região é a unidade principal
+
+A unidade fundamental de concepção e produção do Planetos Trail é a **região**, não a cidade. O projeto não é um catálogo de centros urbanos: é a reconstrução da experiência de viajar por territórios contínuos e percorríveis.
+
+Toda nova pintura deve responder primeiro:
+
+> Como é atravessar este lugar?
+
+A geografia é protagonista. A arquitetura vem depois e deve surgir como consequência do terreno, da água, do clima, dos recursos, das rotas e da história. Uma região pode conter, quando apropriado, cidade principal, cidades secundárias, fortalezas, portos, aldeias, estradas, rios navegáveis, canais, pontes, áreas agrícolas, florestas, montanhas, ruínas, templos, marcos monumentais e biomas característicos.
+
+Cada região deve sugerir uma jornada legível. O observador precisa compreender a relação espacial entre rios, estradas, assentamentos, montanhas, costas e biomas, com a clareza territorial de um grande mundo aberto. O mapa deve transmitir a sensação de um território real que poderia ser percorrido.
+
+## Um único mundo contínuo
+
+Cada pintura regional é um trecho do mapa final, nunca uma ilustração isolada. Regiões vizinhas devem encaixar-se sem rupturas visuais e preservar, de uma borda à outra:
+
+- rios, afluentes, canais e bacias;
+- cadeias de montanhas, vales e linhas de relevo;
+- costas, praias, falésias, ilhas e portos;
+- estradas, pontes, trilhas e rotas comerciais;
+- biomas, agricultura, geologia, clima e atmosfera;
+- orientação, escala geográfica, luz e linguagem pictórica.
+
+Nenhuma composição local pode resolver sua imagem sacrificando a continuidade do mundo. Antes de pintar uma região, devem ser definidos seus limites, vizinhos, pontos de conexão, hidrografia, relevo, rotas e escala compartilhada.
+
 ## A geografia é preservada
 
 A geografia de Planetos não deve ser reinventada, mas enriquecida. O mapa oficial continua sendo a principal referência cartográfica.
@@ -196,16 +221,19 @@ Cada dossiê territorial ou urbano deve separar claramente fatos canônicos, inf
 
 Não há pressa. Semanas de estudo valem mais que uma solução rápida.
 
-Antes de implementar qualquer cidade:
+Antes de implementar qualquer região:
 
 1. pesquisar todas as descrições canônicas disponíveis;
-2. estudar clima e geografia;
-3. compreender história, economia, religião, cultura e materiais;
-4. propor uma identidade arquitetônica própria;
-5. explicar e registrar as decisões;
-6. somente então desenhar e implementar.
+2. delimitar a região e seus encaixes com regiões vizinhas;
+3. bloquear costas, hidrografia, relevo, biomas e escala;
+4. traçar a jornada, as estradas, os rios navegáveis e os pontos de travessia;
+5. compreender história, economia, religião, cultura e materiais;
+6. distribuir assentamentos, agricultura, ruínas e monumentos como consequência da geografia;
+7. propor identidades arquitetônicas coerentes com esse sistema territorial;
+8. registrar fatos, inferências, conexões de borda e decisões;
+9. somente então pintar e implementar.
 
-Nenhuma cidade deve ser desenhada sem um dossiê pré-urbano que explique por que existe naquele local, como sobrevive, quais recursos utiliza, como o ambiente molda sua arquitetura e o que a torna inconfundível.
+Nenhuma região deve ser desenhada sem um dossiê territorial. Nenhuma cidade deve ser desenhada sem que esse dossiê explique por que ela existe naquele local, como sobrevive, quais recursos utiliza, como se conecta ao território e como o ambiente molda sua arquitetura.
 
 ## Hierarquia de decisão
 
