@@ -1,0 +1,20 @@
+{
+  "id": "yi-ti-v3",
+  "subject": "Yi Ti",
+  "title": "Style canon congelado — Yi Ti V3",
+  "status": "frozen",
+  "sourceConceptArt": "yi-ti-v3",
+  "approvedAt": "2026-07-11",
+  "scope": ["Yin", "Jinqi", "Tiqui", "Asabhad", "Five Forts", "tiles regionais", "panoramas", "edifícios"],
+  "influences": [
+    { "name": "China Tang", "percentage": 60 },
+    { "name": "China Song", "percentage": 20 },
+    { "name": "Coreia antiga", "percentage": 10 },
+    { "name": "Fantasia de George R. R. Martin", "percentage": 10, "expression": "escala, riqueza e refinamento" }
+  ],
+  "palette": ["jade", "laca vermelha", "bronze", "ouro", "marfim", "telhas verdes"],
+  "requiredElements": ["pagodes", "telhados curvos", "grandes muralhas", "canais", "pontes chinesas", "pátios", "jardins", "dragões de pedra"],
+  "forbiddenElements": ["Oriente Médio", "Bizâncio", "Roma", "art déco", "ficção científica", "cúpulas islâmicas", "arranha-céus", "concreto moderno"],
+  "governance": "Não reinterpretar, substituir ou descongelar sem solicitação explícita do usuário.",
+  "sources": ["docs/CONSTITUICAO-CRIATIVA.md", "docs/HANDOFF-DIRECAO-ARTISTICA-2026-07-10.md"]
+}
